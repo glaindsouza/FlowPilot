@@ -52,8 +52,18 @@ export default function DashboardOverview() {
     useState<WorkspaceData>(emptyWorkspace);
 
   useEffect(() => {
-    setWorkspace(loadWorkspace());
-  }, []);
+  setWorkspace(loadWorkspace());
+
+  const params = new URLSearchParams(window.location.search);
+  const incomingCommand = params.get("command");
+
+  if (incomingCommand) {
+    setCommand(incomingCommand);
+    setPreview(generateWorkflowPreview(incomingCommand));
+
+    window.history.replaceState({}, "", "/dashboard");
+  }
+}, []);
 
   function handleGenerate() {
   if (!command.trim()) {
@@ -237,13 +247,19 @@ export default function DashboardOverview() {
           />
 
           <div className="mt-4 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-            <p className="text-xs text-gray-400">{notice}</p>
+            <p className="text-xs text-gray-400">
+  {notice || (preview ? "Workflow generated. Review the steps below before execution." : "Enter a command to get started.")}
+</p>
 
             <button
               onClick={handleGenerate}
               className="rounded-xl bg-[#183c32] px-6 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-emerald-800"
             >
-              {awaitingClarification ? "Submit answer →" : "Generate workflow →"}
+              {awaitingClarification
+  ? "Submit answer →"
+  : preview
+    ? "Update workflow →"
+    : "Generate workflow →"}
             </button>
           </div>
 

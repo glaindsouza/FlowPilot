@@ -34,13 +34,13 @@ export default function Home() {
   const [command, setCommand] = useState("");
 
   function handleGenerate() {
-    if (!command.trim()) {
-      alert("Please enter a command first.");
-      return;
-    }
-
-    alert("Your command: " + command + "\n\nWorkflow execution will be connected in the next step.");
+  if (!command.trim()) {
+    alert("Please enter a command first.");
+    return;
   }
+
+  window.location.href = `/dashboard?command=${encodeURIComponent(command.trim())}`;
+}
 
   return (
     <main className="min-h-screen bg-[#f7f8f5] text-[#183c32]">

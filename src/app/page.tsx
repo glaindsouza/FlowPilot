@@ -55,7 +55,7 @@ export default function Home() {
         </div>
 
         <div className="hidden items-center gap-8 text-sm font-medium text-gray-500 md:flex">
-          <a href="#" className="text-[#183c32]">Workspace</a>
+          <a href="/dashboard" className="text-[#183c32]">Workspace</a>
           <a href="#features" className="transition hover:text-emerald-700">Features</a>
           <a href="#activity" className="transition hover:text-emerald-700">Activity</a>
         </div>
